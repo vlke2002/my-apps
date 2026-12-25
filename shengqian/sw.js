@@ -6,7 +6,7 @@
 'use strict';
 
 var APP = 'shengqian';
-var VERSION = '5d149541f387';
+var VERSION = 'c97cef84aaec';
 var SHELL = [
   "./",
   "./index.html",

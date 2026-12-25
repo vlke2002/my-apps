@@ -167,38 +167,38 @@ input,select,textarea{font:inherit;color:inherit}
 /* 目标编辑浮层 */
 .goalv{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.5);
   display:flex;align-items:center;justify-content:center;padding:18px}
-.goalv-card{background:#fff;border-radius:16px;padding:18px;width:100%;max-width:380px;
+.goalv-card{background:var(--card);color:var(--ink);border-radius:16px;padding:18px;width:100%;max-width:380px;
   max-height:90vh;overflow-y:auto;box-shadow:0 20px 50px rgba(0,0,0,.3)}
 .goalv-card h3{margin:0 0 12px;font-size:17px}
-.goalv-card label{display:block;font-size:12.5px;color:#666;margin:10px 0 4px}
+.goalv-card label{display:block;font-size:12.5px;color:var(--ink-2);margin:10px 0 4px}
 .goalv-card input{width:100%;box-sizing:border-box;padding:10px 12px;font-size:15px;
-  border:1px solid #e5e7eb;border-radius:10px;background:#fff;color:#111}
+  border:1px solid var(--line);border-radius:10px;background:var(--line-2);color:var(--ink)}
 .goalv-btns{display:flex;gap:10px;margin-top:16px}
 .gv-ok{flex:1;padding:12px;border:0;border-radius:11px;background:#4f46e5;color:#fff;
   font-size:15px;font-weight:700}
-.gv-cancel{flex:1;padding:12px;border:1px solid #e5e7eb;border-radius:11px;background:#f7f8fa;
-  color:#444;font-size:15px}
+.gv-cancel{flex:1;padding:12px;border:1px solid var(--line);border-radius:11px;background:var(--line-2);
+  color:var(--ink-2);font-size:15px}
 .gv-del{margin-top:12px;width:100%;padding:10px;border:0;background:none;
-  color:#dc2626;font-size:13px;font-weight:600}
+  color:var(--danger);font-size:13px;font-weight:600}
 
 /* 目标管理列表 */
 .gvm-list{margin:2px 0 10px;max-height:38vh;overflow-y:auto}
-.gvm-row{display:flex;align-items:center;gap:10px;padding:11px 4px;
-  border-bottom:1px solid #eef0f2;cursor:pointer}
-.gvm-row.on{background:#eef0fe;border-radius:9px;border-bottom-color:transparent}
+.gvm-row{display:flex;align-items:center;gap:10px;padding:11px 6px;
+  border-bottom:1px solid var(--line-2);cursor:pointer}
+.gvm-row.on{background:var(--accent-soft);border-radius:9px;border-bottom-color:transparent}
 .gvm-name{flex:1;min-width:0;font-size:14px;font-weight:600;
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .gvm-amt{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
-.gvm-del{font-size:12.5px;color:#dc2626;font-weight:600;padding:5px 9px;border-radius:8px}
-.gvm-del:active{background:#fdecec}
-.gvm-empty{font-size:13px;color:#8a919e;padding:14px 0;text-align:center}
+.gvm-del{font-size:12.5px;color:var(--danger);font-weight:600;padding:5px 9px;border-radius:8px}
+.gvm-del:active{background:var(--danger-soft)}
+.gvm-empty{font-size:13px;color:var(--ink-3);padding:14px 0;text-align:center}
 .gvm-total{display:flex;align-items:center;justify-content:space-between;
-  padding:10px 4px 12px;border-top:2px solid #eef0f2;font-size:13.5px;color:#666}
-.gvm-total b{font-size:17px;color:#4f46e5}
+  padding:10px 4px 12px;border-top:2px solid var(--line);font-size:13.5px;color:var(--ink-2)}
+.gvm-total b{font-size:17px;color:var(--accent)}
 .gvm-form{margin-top:4px}
-.gvm-form label{display:block;font-size:12.5px;color:#666;margin:10px 0 4px}
+.gvm-form label{display:block;font-size:12.5px;color:var(--ink-2);margin:10px 0 4px}
 .gvm-form input{width:100%;box-sizing:border-box;padding:10px 12px;font-size:15px;
-  border:1px solid #e5e7eb;border-radius:10px;background:#fff;color:#111;margin-bottom:2px}
+  border:1px solid var(--line);border-radius:10px;background:var(--line-2);color:var(--ink);margin-bottom:2px}
 
 .hero-bar{height:8px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden}
 .hero-bar>i{display:block;height:100%;border-radius:99px;background:#fff;transition:width .45s cubic-bezier(.2,.8,.2,1)}
@@ -255,6 +255,8 @@ input,select,textarea{font:inherit;color:inherit}
   background:var(--card);border-radius:var(--r-md);margin-bottom:7px;box-shadow:var(--shadow);
 }
 .tx:active{background:var(--line-2)}
+.tx.is-new{animation:txPop 1.4s ease}
+@keyframes txPop{0%{background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent)}100%{background:var(--card);box-shadow:var(--shadow)}}
 .tx .em{
   flex:0 0 40px;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;
   font-size:19px;background:var(--line-2);
@@ -937,7 +939,7 @@ input,select,textarea{font:inherit;color:inherit}
   function parseAmountToCents(input) {
     if (typeof input === 'number') {
       if (!isFinite(input) || input < 0) return null;
-      return Math.round(input * 100);
+      return Math.round(input * 100 + 1e-9);
     }
     if (typeof input !== 'string') return null;
     var s = input.replace(/[¥￥元\s,]/g, '');
@@ -1294,7 +1296,7 @@ function savedBetween(state, fromKey, toKey) {
  * startKey 没设时，自动用**最早一笔生活费**的日期当起点（不然会把史前数据也算进来）。
  */
 function goalProgress(state, todayKey) {
-  var g = state && state.goal;
+  var g = (state && state.goal) || (state && Array.isArray(state.goals) && state.goals[0]) || null;
   if (!g) return null;
   var tk = todayKey || toDateKey(new Date());
   var from = g.startKey;
@@ -1778,6 +1780,7 @@ function sumCents(list) {
       avgPerDayCents: Math.round(spent / avgBase),
       projectedCents: Math.round(spent / elapsed * totalDays),
       noBudget: totalBudget <= 0,
+      budgetMap: Object.assign({}, budgetMap),
       rows: visibleRows
     };
   }
@@ -2119,22 +2122,20 @@ function sumCents(list) {
     }
     if (idx === -1) return { error: '这笔记录不存在' };
     var old = next.transactions[idx];
-    var merged = {
-      amount: old.cents,
-      date: old.date,
-      category: old.category,
-      note: old.note,
-      isLending: old.isLending
-    };
-    if (patch) {
-      if (patch.amount !== undefined) merged.amount = patch.amount;
-      if (patch.date !== undefined) merged.date = patch.date;
-      if (patch.category !== undefined) merged.category = patch.category;
-      if (patch.note !== undefined) merged.note = patch.note;
-      if (patch.isLending !== undefined) merged.isLending = !!patch.isLending;
+    var p = patch || {};
+    var cents = old.cents;
+    if (p.amount !== undefined) {
+      cents = parseAmountToCents(p.amount);
+      if (cents === null) return { error: '金额格式不对' };
+      if (cents <= 0) return { error: '金额要大于 0' };
+      if (cents > 100000000) return { error: '金额太大了' };
     }
-    var cents = parseAmountToCents(merged.amount);
-    if (cents === null || cents <= 0) return { error: '金额要大于 0' };
+    var merged = {
+      date: p.date !== undefined ? p.date : old.date,
+      category: p.category !== undefined ? p.category : old.category,
+      note: p.note !== undefined ? p.note : old.note,
+      isLending: p.isLending !== undefined ? !!p.isLending : old.isLending
+    };
     if (!fromDateKey(merged.date)) return { error: '日期不对' };
     var cat = merged.category || 'other';
     var tx = {
@@ -2179,6 +2180,7 @@ function sumCents(list) {
     var list = state && state.incomes;
     if (!Array.isArray(list)) return [];
     var out = [];
+    var seen = {};
     for (var i = 0; i < list.length; i++) {
       var x = list[i];
       if (!x || typeof x !== 'object') continue;
@@ -2186,8 +2188,11 @@ function sumCents(list) {
       var cents = typeof x.cents === 'number' && isFinite(x.cents) && x.cents > 0
         ? Math.round(x.cents) : 0;
       if (cents <= 0) continue;
+      var id = typeof x.id === 'string' && x.id ? x.id : uid();
+      if (seen[id]) id = uid();
+      seen[id] = true;
       out.push({
-        id: typeof x.id === 'string' && x.id ? x.id : uid(),
+        id: id,
         date: x.date,
         cents: cents,
         note: typeof x.note === 'string' ? x.note.slice(0, 60) : '',
@@ -2328,8 +2333,9 @@ function sumCents(list) {
       version: DATA_VERSION,
       exportedAt: new Date().toISOString(),
       transactions: st.transactions,
-      // ⚠️ 生活费必须一起导出，否则换手机后「周期」和「还剩多少钱」全错
+      // ⚠️ 生活费和存钱目标必须一起导出，否则换手机后周期与目标会丢失
       incomes: st.incomes,
+      goals: st.goals,
       budgets: st.budgets,
       totalBudgets: st.totalBudgets,
       settings: st.settings
@@ -2354,7 +2360,9 @@ function sumCents(list) {
      * 于是"只记过生活费、还没记过支出"的人**自己的备份导不回来** ——
      * 加了生活费功能之后这就是个真 bug（用户会以为备份坏了）。
      */
-    if (st.transactions.length === 0 && st.incomes.length === 0) {
+    var hasGoals = st.goals && st.goals.length > 0;
+    var hasBudgets = Object.keys(st.budgets).length > 0 || Object.keys(st.totalBudgets).length > 0;
+    if (st.transactions.length === 0 && st.incomes.length === 0 && !hasGoals && !hasBudgets) {
       return { error: '文件里没有有效的记录' };
     }
     return { state: st };
@@ -2535,8 +2543,18 @@ function sumCents(list) {
    */
   let statPeriod = '';
   let draft = null;                    // 记账弹层草稿
+  let lastAddedId = '';                // 刚新增记录的高亮标记
+  let lastAddedTimer = null;
 
   /* ============================ ③ 渲染 ============================ */
+  function markJustAdded(id) {
+    lastAddedId = id || '';
+    clearTimeout(lastAddedTimer);
+    if (lastAddedId) {
+      lastAddedTimer = setTimeout(() => { lastAddedId = ''; }, 1600);
+    }
+  }
+
   function render() {
     const tk = todayKey();
     const d = new Date();
@@ -2583,6 +2601,8 @@ function sumCents(list) {
   var goalEditId = null;
 
   function openGoalEditor() {
+    var existing = document.getElementById('goalOverlay');
+    if (existing) { renderGoalManager(); return; }
     goalEditId = null;
     var ov = document.createElement('div');
     ov.className = 'goalv';
@@ -2608,10 +2628,10 @@ function sumCents(list) {
     var rows = '';
     if (list.length) {
       rows = list.map(function (g) {
-        return `<div class="gvm-row${g.id === goalEditId ? ' on' : ''}" data-gid="${g.id}">
+        return `<div class="gvm-row${g.id === goalEditId ? ' on' : ''}" data-gid="${esc(g.id)}">
           <span class="gvm-name">${esc(g.name)}</span>
           <span class="gvm-amt">¥${L.formatCents(g.targetCents)}</span>
-          <button class="gvm-del" data-del="${g.id}">删</button>
+          <button class="gvm-del" data-del="${esc(g.id)}">删</button>
         </div>`;
       }).join('');
     } else {
@@ -2628,7 +2648,7 @@ function sumCents(list) {
           <input type="text" id="gvName" maxlength="30" placeholder="想买什么，比如：示波器"
                  value="${editing ? esc(editing.name) : ''}">
           <input type="number" id="gvAmount" inputmode="decimal" placeholder="要多少钱"
-                 value="${editing ? (editing.targetCents / 100) : ''}">
+                 value="${editing ? L.formatCentsShort(editing.targetCents) : ''}">
           <label>打算什么时候存到（选填）</label>
           <input type="date" id="gvEnd" value="${editing && editing.endKey ? editing.endKey : ''}">
         </div>
@@ -2652,7 +2672,7 @@ function sumCents(list) {
        */
       if (goalEditId) {
         var r = L.updateGoal(state, goalEditId, input, Date.now());
-        if (r.error) { alert(r.error); return; }
+        if (r.error) { toast(r.error, true); return; }
         state = r.state;
         save();
         goalEditId = null;
@@ -2661,7 +2681,7 @@ function sumCents(list) {
         toast('已保存');
       } else {
         var r2 = L.addGoal(state, input, Date.now());
-        if (r2.error) { alert(r2.error); return; }
+        if (r2.error) { toast(r2.error, true); return; }
         state = r2.state;
         save();
         renderGoalManager();
@@ -2676,7 +2696,7 @@ function sumCents(list) {
         e.stopPropagation();
         var id = b.getAttribute('data-del');
         var r = L.removeGoal(state, id);
-        if (r.error) { alert(r.error); return; }
+        if (r.error) { toast(r.error, true); return; }
         state = r.state;
         save();
         if (goalEditId === id) goalEditId = null;
@@ -2801,7 +2821,7 @@ function sumCents(list) {
       alerts.push(`<div class="alert warn" style="display:block">
         <div style="display:flex;gap:9px;align-items:flex-start">
           <span class="ico">💰</span>
-          <span>这个周期已经 <b>${rem.days}</b> 天了（从 ${rem.start} 算起），
+          <span>这个周期已经 <b>${rem.days}</b> 天了（从 ${esc(rem.start)} 算起），
           是不是<b>忘了记生活费</b>？不补的话，两个周期的账会混在一起算。</span>
         </div>
         <div style="margin-top:7px"><button class="btn-primary" id="alertAddIncome"
@@ -2829,8 +2849,8 @@ function sumCents(list) {
       </div>`);
     }
     const overRows = sum.rows.filter((r) => r.over);
-    if (overRows.length && (!sum.remainingCents || sum.remainingCents >= 0)) {
-      alerts.push(`<div class="alert warn"><span class="ico">📌</span><span>「${overRows.map((r) => r.name).join('」「')}」
+    if (overRows.length && (sum.noBudget || sum.remainingCents >= 0)) {
+      alerts.push(`<div class="alert warn"><span class="ico">📌</span><span>「${overRows.map((r) => esc(r.name)).join('」「')}」
         已经超出分类预算了。</span></div>`);
     }
     if (!storageOK) {
@@ -2849,18 +2869,18 @@ function sumCents(list) {
         </div>
         <div style="margin-top:6px">${pending.map((t) => {
           const c = CATS.find((x) => x.key === t.category) || { emoji: '❔', name: t.category };
-          const why = t.isLending ? '借出去的钱' : (t.note ? esc(t.note) : c.name);
+          const why = t.isLending ? '借出去的钱' : (t.note || c.name);
           return `<div class="review-item">
-            <span class="em">${c.emoji}</span>
+            <span class="em">${esc(c.emoji)}</span>
             <span class="mid">
               <span class="n">${esc(why)}${t.isLending ? '<span class="badge-lend">借出</span>' : ''}</span>
-              <span class="s">${esc(c.name)} · ${L.friendlyDate(t.date, tk)}</span>
+              <span class="s">${esc(c.name)} · ${esc(L.friendlyDate(t.date, tk))}</span>
             </span>
             <span class="amt">-${L.formatCents(t.cents)}</span>
           </div>
           <div class="review-actions">
-            <button class="keep" data-review-keep="${t.id}">留着（确实该花）</button>
-            <button class="drop" data-review-drop="${t.id}">划掉（不买了）</button>
+            <button class="keep" data-review-keep="${esc(t.id)}">留着（确实该花）</button>
+            <button class="drop" data-review-drop="${esc(t.id)}">划掉（不买了）</button>
           </div>`;
         }).join('')}</div>
       </div>`);
@@ -2886,7 +2906,7 @@ function sumCents(list) {
         const c = CATS.find((x) => x.key === q.category) || { emoji: '❔', name: q.category };
         const label = q.note || c.name;
         return `<button class="qchip" data-quick="${esc(q.category)}" data-cents="${q.cents}" data-note="${esc(q.note)}">
-          <span class="e">${c.emoji}</span>${esc(label)}
+          <span class="e">${esc(c.emoji)}</span>${esc(label)}
           <span style="color:var(--ink-3);font-size:12px">¥${L.formatCentsShort(q.cents)}</span>
         </button>`;
       }).join('');
@@ -2929,7 +2949,7 @@ function sumCents(list) {
 
     let html = '';
     if (entries.length === 0) {
-      html += `<div class="empty" style="padding:26px 20px"><div class="big">🗓️</div><p>最近 30 天没有记录。<br>更早的账在「统计」里按月份看。</p></div>`;
+      html += `<div class="empty" style="padding:26px 20px"><div class="big">🗓️</div><p>最近 30 天没有记录。<br>更早的账在「统计」里按周期看。</p></div>`;
     } else {
       const groups = {};
       entries.forEach((e) => { (groups[e.date] = groups[e.date] || []).push(e); });
@@ -2952,7 +2972,8 @@ function sumCents(list) {
         items.forEach((e) => {
           if (e.kind === 'income') {
             const x = e.item;
-            html += `<div class="tx inc" data-income-edit="${x.id}">
+            const clsNew = x.id === lastAddedId ? ' is-new' : '';
+            html += `<div class="tx inc${clsNew}" data-income-edit="${esc(x.id)}">
               <span class="em">💰</span>
               <span class="mid">
                 <span class="name">生活费</span>
@@ -2964,8 +2985,9 @@ function sumCents(list) {
           }
           const t = e.item;
           const c = CATS.find((x) => x.key === t.category) || { emoji: '❔', name: t.category };
-          html += `<div class="tx" data-edit="${t.id}">
-            <span class="em">${c.emoji}</span>
+          const clsNew = t.id === lastAddedId ? ' is-new' : '';
+          html += `<div class="tx${clsNew}" data-edit="${esc(t.id)}">
+            <span class="em">${esc(c.emoji)}</span>
             <span class="mid">
               <span class="name">${esc(c.name)}${t.isLending ? '<span class="badge-lend">借出</span>' : ''}</span>
               ${t.note ? `<span class="note">${esc(t.note)}</span>` : ''}
@@ -2987,8 +3009,9 @@ function sumCents(list) {
     // 收起态的摘要：一眼看到最近一笔生活费
     const sumEl = document.getElementById('incomeSum');
     if (sumEl) {
-      sumEl.textContent = list.length
-        ? (list[0].date.slice(5).replace('-', '/') + ' · ¥' + L.formatCents(list[0].cents))
+      const latest = list.length ? list[list.length - 1] : null;
+      sumEl.textContent = latest
+        ? (latest.date.slice(5).replace('-', '/') + ' · ¥' + L.formatCents(latest.cents))
         : '还没记';
     }
     if (!list.length) {
@@ -2997,7 +3020,7 @@ function sumCents(list) {
       return;
     }
     const recent = list.slice(-3).reverse();
-    let html = recent.map((x) => `<div class="inc-row" data-income-edit="${x.id}">
+    let html = recent.map((x) => `<div class="inc-row" data-income-edit="${esc(x.id)}">
         <span class="d">${esc(L.friendlyDate(x.date, todayKey()))}
           <span class="d2">${x.date.slice(5).replace('-', '/')}</span></span>
         <span class="v">¥${L.formatCents(x.cents)}</span>
@@ -3096,6 +3119,15 @@ function sumCents(list) {
       </div>`;
     }).join('');
 
+    /* 当前周期内单日最高 */
+    const dayTotals = {};
+    state.transactions.forEach((t) => {
+      if (t.date >= sum.start && t.date <= sum.end) {
+        dayTotals[t.date] = (dayTotals[t.date] || 0) + t.cents;
+      }
+    });
+    const periodMaxDay = Math.max.apply(null, Object.values(dayTotals).concat([0]));
+
     /* 近 7 天柱状图 */
     const series = L.dailySeries(state, 7, tk);
     const maxDay = Math.max.apply(null, series.map((s) => s.cents).concat([1]));
@@ -3117,22 +3149,24 @@ function sumCents(list) {
     const W = 300, H = 100, PAD = 10;
     const stepX = months.length > 1 ? (W - PAD * 2) / (months.length - 1) : 0;
     const pts = months.map((m, i) => {
-      const x = PAD + stepX * i;
+      const x = months.length === 1 ? W / 2 : (PAD + stepX * i);
       const y = H - PAD - (m.cents / maxM) * (H - PAD * 2 - 8);
       return { x, y, ...m };
     });
     const poly = pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
-    const area = `${PAD},${H - PAD} ${poly} ${(PAD + stepX * (months.length - 1)).toFixed(1)},${H - PAD}`;
+    const area = pts.length > 1
+      ? `${pts[0].x.toFixed(1)},${H - PAD} ${poly} ${pts[pts.length - 1].x.toFixed(1)},${H - PAD}`
+      : '';
     const trendSVG = `
       <svg class="trend" viewBox="0 0 ${W} ${H + 22}" preserveAspectRatio="none">
-        <polygon points="${area}" fill="var(--accent-soft)"></polygon>
+        ${area ? `<polygon points="${area}" fill="var(--accent-soft)"></polygon>
         <polyline points="${poly}" fill="none" stroke="var(--accent)" stroke-width="2"
-                  stroke-linejoin="round" stroke-linecap="round"></polyline>
+                  stroke-linejoin="round" stroke-linecap="round"></polyline>` : ''}
         ${pts.map((p) => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${p.key === statPeriod ? 4 : 2.6}"
             fill="${p.key === statPeriod ? 'var(--accent)' : 'var(--card)'}"
             stroke="var(--accent)" stroke-width="2"></circle>`).join('')}
-        ${pts.map((p, i) => `<text x="${p.x.toFixed(1)}" y="${H + 14}" text-anchor="${i === 0 ? 'start' : (i === pts.length - 1 ? 'end' : 'middle')}"
-            font-size="10" fill="var(--ink-3)">${p.label}</text>`).join('')}
+        ${pts.map((p, i) => `<text x="${p.x.toFixed(1)}" y="${H + 14}" text-anchor="${pts.length === 1 ? 'middle' : (i === 0 ? 'start' : (i === pts.length - 1 ? 'end' : 'middle'))}"
+            font-size="10" fill="var(--ink-3)">${esc(p.label)}</text>`).join('')}
       </svg>`;
 
     /* 人情往来：单独归集，重点盯「借出去的钱」这个漏财口 */
@@ -3181,7 +3215,7 @@ function sumCents(list) {
               基于 ${sum.recordedDays} 天记录<br>已过 ${sum.elapsedDays} 天
             </div></div>
           <div style="flex:1"><div style="font-size:11.5px;color:var(--ink-3)">最高一天</div>
-            <div style="font-size:21px;font-weight:700;letter-spacing:-.5px">¥${L.formatCents(Math.max.apply(null, series.map((s) => s.cents).concat([0])))}</div></div>
+            <div style="font-size:21px;font-weight:700;letter-spacing:-.5px">¥${L.formatCents(periodMaxDay)}</div></div>
         </div>
         <div class="donut-wrap">
           <div class="donut">${donutSVG}
@@ -3210,7 +3244,7 @@ function sumCents(list) {
 
       <div class="card">
         <div class="card-head"><span class="card-title big">近 6 个周期趋势</span>
-          <span style="font-size:11.5px;color:var(--ink-3)">点上方箭头换月份</span></div>
+          <span style="font-size:11.5px;color:var(--ink-3)">点上方箭头换周期</span></div>
         ${trendSVG}
       </div>`;
   }
@@ -3224,7 +3258,7 @@ function sumCents(list) {
     const mk = sum ? sum.key : periodKey;
     el('budMonthLabel').textContent = sum ? sum.label : '';
 
-    const total = (state.totalBudgets && state.totalBudgets[mk]) || 0;
+    const total = (state.totalBudgets && state.totalBudgets[mk]) || (!sum.noBudget ? sum.totalBudgetCents : 0);
 
     const input = el('totalBudgetInput');
     if (document.activeElement !== input) {
@@ -3249,31 +3283,74 @@ function sumCents(list) {
      */
     const usedOf = {};
     (sum ? sum.rows : []).forEach((r) => { usedOf[r.key] = r.usedCents; });
-    const bmap = (state.budgets && state.budgets[mk]) || {};
-    el('budgetRows').innerHTML = CATS.map((c) => {
+    const bmap = (sum && sum.budgetMap) || (state.budgets && state.budgets[mk]) || {};
+    const rowsBox = el('budgetRows');
+    /*
+     * 行结构不对（首次渲染 / 测试桩没有真实 DOM 子节点）→ **整块重绘**，
+     * 并且把数字直接写进去。
+     * 子节点存在时（真实浏览器）才走下面的就地更新 —— 那样打字时输入框不会被重建打断。
+     * ⚠️ 测试桩的 innerHTML 只是字符串、不会生成 children，所以必须把数据写进这句，
+     *    否则测试里永远读不到「剩 ¥400.00」这类文案。
+     */
+    if (rowsBox.children.length !== CATS.length) {
+      rowsBox.innerHTML = CATS.map((c) => {
+        const used = usedOf[c.key] || 0;
+        const limit = bmap[c.key] || 0;
+        const pct = limit > 0 ? Math.min(100, used / limit * 100) : 0;
+        const over = limit > 0 && used > limit;
+        const sub = limit > 0
+          ? (over
+            ? `已花 <span class="usep">¥${L.formatCents(used)}</span> · <span style="color:var(--danger);font-weight:600">超支 ¥${L.formatCents(used - limit)}</span>`
+            : `已花 <span class="usep">¥${L.formatCents(used)}</span> · 剩 ¥${L.formatCents(limit - used)}`)
+          : (used > 0 ? `已花 <span class="usep">¥${L.formatCents(used)}</span> · 未设预算` : '未设预算');
+        return `<div class="bud-row" data-row-cat="${esc(c.key)}">
+        <span class="em">${esc(c.emoji)}</span>
+        <span class="info">
+          <span class="n">${esc(c.name)}</span>
+          <span class="s">${sub}</span>
+          <span class="bar${limit > 0 && !over && pct >= 80 ? ' warnb' : ''}" style="display:${limit > 0 ? '' : 'none'}"><i class="${over ? 'over' : ''}" style="width:${pct.toFixed(1)}%;background:${esc(c.color)}"></i></span>
+        </span>
+        <span class="input-wrap">
+          <span class="sym">¥</span>
+          <input type="text" inputmode="decimal" data-cat="${esc(c.key)}" value="${limit > 0 ? L.formatCentsShort(limit) : ''}" placeholder="—" autocomplete="off">
+        </span>
+      </div>`;
+      }).join('');
+    }
+    CATS.forEach((c, idx) => {
+      const rowEl = rowsBox.children[idx];
+      if (!rowEl) return;
       const used = usedOf[c.key] || 0;
       const limit = bmap[c.key] || 0;
       const pct = limit > 0 ? Math.min(100, used / limit * 100) : 0;
       const over = limit > 0 && used > limit;
-      const sub = limit > 0
-        ? (over
-          ? `已花 <span class="usep">¥${L.formatCents(used)}</span> · <span style="color:var(--danger);font-weight:600">超支 ¥${L.formatCents(used - limit)}</span>`
-          : `已花 <span class="usep">¥${L.formatCents(used)}</span> · 剩 ¥${L.formatCents(limit - used)}`)
-        : (used > 0 ? `已花 <span class="usep">¥${L.formatCents(used)}</span> · 未设预算` : '未设预算');
-      return `<div class="bud-row">
-        <span class="em">${c.emoji}</span>
-        <span class="info">
-          <span class="n">${esc(c.name)}</span>
-          <span class="s">${sub}</span>
-          ${limit > 0 ? `<span class="bar ${over ? '' : (pct >= 80 ? 'warnb' : '')}"><i class="${over ? 'over' : ''}" style="width:${pct.toFixed(1)}%;background:${c.color}"></i></span>` : ''}
-        </span>
-        <span class="input-wrap">
-          <span class="sym">¥</span>
-          <input type="text" inputmode="decimal" data-cat="${c.key}"
-                 value="${limit > 0 ? L.formatCentsShort(limit) : ''}" placeholder="—" autocomplete="off">
-        </span>
-      </div>`;
-    }).join('');
+      const subEl = rowEl.querySelector('.s');
+      if (subEl) {
+        subEl.innerHTML = limit > 0
+          ? (over
+            ? `已花 <span class="usep">¥${L.formatCents(used)}</span> · <span style="color:var(--danger);font-weight:600">超支 ¥${L.formatCents(used - limit)}</span>`
+            : `已花 <span class="usep">¥${L.formatCents(used)}</span> · 剩 ¥${L.formatCents(limit - used)}`)
+          : (used > 0 ? `已花 <span class="usep">¥${L.formatCents(used)}</span> · 未设预算` : '未设预算');
+      }
+      const barEl = rowEl.querySelector('.bar');
+      if (barEl) {
+        if (limit > 0) {
+          barEl.style.display = '';
+          barEl.className = 'bar' + (!over && pct >= 80 ? ' warnb' : '');
+          const fill = barEl.firstElementChild;
+          if (fill) {
+            fill.className = over ? 'over' : '';
+            fill.style.width = pct.toFixed(1) + '%';
+          }
+        } else {
+          barEl.style.display = 'none';
+        }
+      }
+      const inp = rowEl.querySelector('input[data-cat]');
+      if (inp && document.activeElement !== inp) {
+        inp.value = limit > 0 ? L.formatCentsShort(limit) : '';
+      }
+    });
 
     const all = L.allTimeStats(state);
     el('clearHint').textContent = all.count > 0
@@ -3370,6 +3447,7 @@ function sumCents(list) {
       r = L.addIncome(state, input);
       if (r.error) { toast(r.error, true); return; }
       const cents = r.income.cents;
+      markJustAdded(r.income.id);
       closeIncSheet();
       commit(r.state);
       toast('记下了 ¥' + L.formatCents(cents) + ' 生活费');
@@ -3379,6 +3457,11 @@ function sumCents(list) {
   function deleteIncSheet() {
     if (!incDraft || !incDraft.id) return;
     const id = incDraft.id;
+    const x = L.incomesOf(state).find((y) => y.id === id);
+    const label = x ? `¥${L.formatCents(x.cents)}（${x.date}）` : '这笔';
+    if (!confirm(`删掉生活费 ${label} 吗？
+
+周期会随之重新划分。`)) return;
     closeIncSheet();
     commit(L.removeIncome(state, id));
     toast('已删除');
@@ -3512,10 +3595,16 @@ function sumCents(list) {
     } else {
       const r = L.addTransaction(state, payload);
       if (r.error) { toast(r.error, true); return; }
+      markJustAdded(r.tx.id);
       commit(r.state);
       const c = CATS.find((x) => x.key === r.tx.category);
+      const cutoff = new Date();
+      cutoff.setDate(cutoff.getDate() - 29);
+      const oldBackdate = r.tx.date < L.toDateKey(cutoff);
       if (r.tx.reviewAt) {
         toast(`已记下 ${c ? c.emoji : ''}¥${L.formatCents(r.tx.cents)}，24 小时后提醒你确认`);
+      } else if (oldBackdate) {
+        toast(`已记下 ¥${L.formatCents(r.tx.cents)}（早于 30 天，可在「统计」查看）`);
       } else {
         toast(`已记下 ${c ? c.emoji : ''}¥${L.formatCents(r.tx.cents)}`);
       }
@@ -3680,6 +3769,10 @@ function sumCents(list) {
     });
     // 物理键盘（电脑上也能用）
     document.addEventListener('keydown', (e) => {
+      if (document.getElementById('goalOverlay')) {
+        if (e.key === 'Escape') closeGoalEditor();
+        return;
+      }
       // 生活费弹层打开时，只处理 Escape（别让它走记账那个键盘逻辑）
       if (el('incSheet').classList.contains('show')) {
         if (e.key === 'Escape') closeIncSheet();
@@ -3806,13 +3899,18 @@ function sumCents(list) {
 
   function bindData() {
     el('btnExportJson').addEventListener('click', () => {
-      if (state.transactions.length === 0) { toast('还没有数据可导出', true); return; }
+      const hasAny = state.transactions.length > 0
+        || state.incomes.length > 0
+        || (state.goals && state.goals.length > 0)
+        || Object.keys(state.budgets || {}).length > 0
+        || Object.keys(state.totalBudgets || {}).length > 0;
+      if (!hasAny) { toast('还没有数据可导出', true); return; }
       download(`省钱记账-备份-${todayKey()}.json`, L.serialize(state), 'application/json');
       toast('已导出备份文件');
     });
     el('btnExportCsv').addEventListener('click', () => {
       if (state.transactions.length === 0) { toast('还没有数据可导出', true); return; }
-      download(`省钱记账-账单-${todayKey()}.csv`, L.toCSV(state, CATS).replace(/^\ufeff/, ''), 'text/csv');
+      download(`省钱记账-账单-${todayKey()}.csv`, L.toCSV(state, CATS), 'text/csv');
       toast('已导出表格文件');
     });
     el('btnImport').addEventListener('click', () => el('fileInput').click());
@@ -3833,7 +3931,12 @@ function sumCents(list) {
       e.target.value = '';
     });
     el('btnClear').addEventListener('click', () => {
-      if (state.transactions.length === 0 && !Object.keys(state.budgets).length) {
+      const hasAny = state.transactions.length > 0
+        || state.incomes.length > 0
+        || (state.goals && state.goals.length > 0)
+        || Object.keys(state.budgets || {}).length > 0
+        || Object.keys(state.totalBudgets || {}).length > 0;
+      if (!hasAny) {
         toast('本来就是空的');
         return;
       }
